@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Free AI Agent</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">✦</div><div><b>Free AI Agent</b><small>Your personal assistant</small></div></div>
+    <button id="newChat" class="new-chat">＋ New chat</button>
+    <div class="side-label">TOOLS</div>
+    <button class="tool-link" data-tool="calculator">▣ Calculator</button>
+    <button class="tool-link" data-tool="datetime">◷ Date & time</button>
+    <button class="tool-link" data-tool="web_search">⌕ Web search</button>
+    <div class="sidebar-bottom">
+      <button id="settingsOpen" class="settings-link">⚙ Settings</button>
+      <p>Runs with local Ollama or optional Gemini.</p>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><button id="menuToggle" class="mobile-menu">☰</button><span>Assistant</span><span id="status" class="status">Checking backend…</span></header>
+    <section id="chat" class="chat">
+      <div class="welcome" id="welcome">
+        <div class="welcome-icon">✦</div><h1>What can I help with?</h1>
+        <p>Ask a question, solve a problem, or use one of the built-in tools.</p>
+        <div class="suggestions">
+          <button class="suggestion">Explain a difficult topic in simple words</button>
+          <button class="suggestion">Help me plan my study schedule</button>
+          <button class="suggestion">Calculate 18% of 2450</button>
+        </div>
+      </div>
+    </section>
+    <form id="composer" class="composer">
+      <textarea id="prompt" rows="1" placeholder="Message your AI agent…" required></textarea>
+      <div class="composer-bottom"><span>AI can make mistakes. Check important information.</span><button id="send" type="submit">↑</button></div>
+    </form>
+    <div class="mobile-note">Free AI Agent · Responsive web app</div>
+  </main>
+</div>
+<div id="settings" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-head"><h2>Settings</h2><button id="settingsClose" class="close">×</button></div>
+    <label>Backend API URL<input id="apiUrl" value="http://localhost:8000"></label>
+    <label>AI provider<select id="provider"><option value="ollama">Ollama (free, local)</option><option value="gemini">Gemini API (free tier may have limits)</option></select></label>
+    <p class="hint">Gemini keys belong in backend/.env, never in this browser. For Ollama, download a model and start the Ollama service.</p>
+    <button id="saveSettings" class="primary">Save settings</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body></html>
